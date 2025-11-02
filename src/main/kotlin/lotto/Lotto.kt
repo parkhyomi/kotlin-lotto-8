@@ -26,6 +26,11 @@ class Lotto(private val numbers: List<Int>) {
         return number in numbers
     }
 
+    /** 객체를 println 했을 때 번호 목록이 보이도록 toString을 재정의 */
+    override fun toString(): String {
+        return numbers.sorted().toString()
+    }
+
     companion object {
         private val LOTTO_NUMBER_RANGE = 1..45
         private const val ERROR_NUMBER_COUNT = "[ERROR] 로또 번호는 6개여야 합니다."
