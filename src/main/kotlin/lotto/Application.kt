@@ -17,14 +17,21 @@ class Application {
         val price = readPriceWithRetry()
         purchaseAndPrintLottos(price)
 
-        readWinningNumbersWithRetry()
-        readBonusNumberWithRetry()
+        val winningNumbers = readWinningNumbersWithRetry()
+        val bonusNumber = readBonusNumberWithRetry()
+        checkAndPrintResults(price, winningNumbers, bonusNumber)
     }
 
     private fun purchaseAndPrintLottos(price: Int) {
         val count = viewModel.purchaseLottos(price)
         outputView.printTicketCount(count)
     }
+
+    private fun checkAndPrintResults(price: Int, winningNumbers: List<Int>, bonusNumber: Int) {
+        val result = viewModel.checkWinning(winningNumbers, bonusNumber)
+        outputView.printWinningStatistics(result, price)
+    }
+
     /**
      * 예외 발생 시 재입력
      */
