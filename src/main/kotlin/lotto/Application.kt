@@ -16,6 +16,9 @@ class Application {
     fun run() {
         val price = readPriceWithRetry()
         purchaseAndPrintLottos(price)
+
+        readWinningNumbersWithRetry()
+        readBonusNumberWithRetry()
     }
 
     private fun purchaseAndPrintLottos(price: Int) {
@@ -28,7 +31,12 @@ class Application {
     private fun readPriceWithRetry(): Int {
         return executeWithRetry { inputView.readPrice() }
     }
-
+    private fun readWinningNumbersWithRetry(): List<Int> {
+        return executeWithRetry { inputView.readWinningNumbers() }
+    }
+    private fun readBonusNumberWithRetry(): Int {
+        return executeWithRetry { inputView.readBonusNumber() }
+    }
     /**
      * 예외 발생 시 에러 메시지를 출력하고 재시도
      */
