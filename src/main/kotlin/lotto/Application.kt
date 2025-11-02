@@ -2,15 +2,26 @@ package lotto
 
 import lotto.view.InputView
 import lotto.view.OutputView
+import lotto.viewmodel.LottoViewModel
 
 fun main() {
-    // TODO: 프로그램 구현
+    Application().run()
 }
 
 class Application {
     private val inputView = InputView()
     private val outputView = OutputView()
+    private val viewModel = LottoViewModel()
 
+    fun run() {
+        val price = readPriceWithRetry()
+        purchaseAndPrintLottos(price)
+    }
+
+    private fun purchaseAndPrintLottos(price: Int) {
+        val count = viewModel.purchaseLottos(price)
+        outputView.printTicketCount(count)
+    }
     /**
      * 예외 발생 시 재입력
      */
