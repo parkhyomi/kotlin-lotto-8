@@ -24,6 +24,10 @@ class LottoViewModel {
         return LottoResult(ranks)
     }
 
+    fun getLottos(): List<Lotto> {
+        return lottos
+    }
+
     companion object {
         private const val LOTTO_PRICE = 1000
         private const val ERROR_INVALID_PRICE = "[ERROR] 구입 금액은 0보다 커야 합니다."

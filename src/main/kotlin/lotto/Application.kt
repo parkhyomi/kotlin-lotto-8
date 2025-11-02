@@ -25,6 +25,7 @@ class Application {
     private fun purchaseAndPrintLottos(price: Int) {
         val count = viewModel.purchaseLottos(price)
         outputView.printTicketCount(count)
+        outputView.printLottos(viewModel.getLottos())
     }
 
     private fun checkAndPrintResults(price: Int, winningNumbers: List<Int>, bonusNumber: Int) {
@@ -38,12 +39,15 @@ class Application {
     private fun readPriceWithRetry(): Int {
         return executeWithRetry { inputView.readPrice() }
     }
+
     private fun readWinningNumbersWithRetry(): List<Int> {
         return executeWithRetry { inputView.readWinningNumbers() }
     }
+
     private fun readBonusNumberWithRetry(): Int {
         return executeWithRetry { inputView.readBonusNumber() }
     }
+
     /**
      * 예외 발생 시 에러 메시지를 출력하고 재시도
      */
