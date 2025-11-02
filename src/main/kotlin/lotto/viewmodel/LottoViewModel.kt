@@ -18,6 +18,12 @@ class LottoViewModel {
         require(price > 0) { ERROR_INVALID_PRICE }
     }
 
+    fun checkWinning(winningNumbers: List<Int>, bonusNumber: Int): LottoResult {
+        val winning = WinningNumbers(winningNumbers, bonusNumber)
+        val ranks = lottos.map { lotto -> winning.match(lotto) }
+        return LottoResult(ranks)
+    }
+
     companion object {
         private const val LOTTO_PRICE = 1000
         private const val ERROR_INVALID_PRICE = "[ERROR] 구입 금액은 0보다 커야 합니다."
