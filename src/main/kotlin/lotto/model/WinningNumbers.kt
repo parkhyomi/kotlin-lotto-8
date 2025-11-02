@@ -1,5 +1,7 @@
 package lotto.model
 
+import lotto.Lotto
+
 class WinningNumbers(private val numbers: List<Int>, private val bonusNumber: Int) {
 
     init {
@@ -16,6 +18,15 @@ class WinningNumbers(private val numbers: List<Int>, private val bonusNumber: In
     private fun validateBonusNumber() {
         require(bonusNumber in LOTTO_NUMBER_RANGE) { ERROR_BONUS_NUMBER_RANGE }
         require(bonusNumber !in numbers) { ERROR_BONUS_NUMBER_DUPLICATED }
+    }
+
+    /**
+     * 로또와 당첨 번호를 비교하여 등수를 판별
+     */
+    fun match(lotto: Lotto): Rank {
+        val matchCount = lotto.countMatches(numbers)
+        val bonusMatch = lotto.containsNumber(bonusNumber)
+        return Rank.getRankFromMatch(matchCount, bonusMatch)
     }
 
     companion object {
